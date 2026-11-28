@@ -68,3 +68,34 @@ jobs:
         run: flutter pub get
       - name: Build iOS simulator app
         run: flutter build ios --simulator --no-pub
+
+  pr-hygiene:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check the branch, title and description
+        run: python3 tools/pr_hygiene.py
+
+  final-build-readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Report final-build readiness (report only)
+        run: python3 tools/final_build_check.py
+
+  pr-gate:
+    if: always()
+    # ios-simulator is advisory while Android is the only launch target, so a macOS runner
+    # outage cannot block merging. Add it back here when iOS becomes a launch target.
+    needs: [privacy, verify, pr-hygiene, final-build-readiness]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Require every check to pass
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: python3 tools/gate_results.py
