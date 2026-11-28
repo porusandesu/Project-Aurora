@@ -1,3 +1,15 @@
+## Work order (read first)
+
+Before any further task, complete `docs/briefs/B00_pr_workflow.md`. Do not start another task until that pull request is merged and the `pr-gate` check is green on `main`.
+
+After that, every pull request must:
+
+- come from a branch named `codex/<task>`;
+- have a title that starts with its brief ID, for example `B01: ...`;
+- use the pull request template and show a plan first;
+- stay one small slice;
+- pass `pr-gate` (see `docs/PR_WORKFLOW.md`).
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
