@@ -1,18 +1,18 @@
-# Graph Report - Project-Aurora  (2026-11-25)
+# Graph Report - Project-Aurora  (2026-12-07)
 
 ## Corpus Check
-- 68 files · ~20,780 words
+- 74 files · ~24,117 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 38 file(s) not represented in the graph (top: (none) 7, .xml 7, .plist 4)
-- WARNING: 38 of 138 files seen (28%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 38 of 144 files seen (26%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 729 nodes · 908 edges · 45 communities (31 shown, 14 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.85)
+- 818 nodes · 1091 edges · 50 communities (34 shown, 16 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 25 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2c54cf08`
+- Built from commit: `ebbbac4d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,11 +31,11 @@
 - pubspec.yaml
 - Architecture
 - shared_place_message.dart
-- privacy_check.py
+- FinalBuildTests
 - plus_code.dart
 - analysis_options.yaml
 - feature_flags_test.dart
-- models_test.dart
+- final_build_check.py
 - MainActivity.kt
 - AGENTS.md
 - LaunchImage.imageset/README.md
@@ -54,18 +54,23 @@
 - shared_place_message_test.dart
 - directions_to_point.dart
 - shared_place_en.dart
+- privacy_check.py
+- PrHygieneTests
+- B00: Pull request workflow and final-build gate
+- Pull request workflow
+- _RecordingDatabase
 
 ## God Nodes (most connected - your core abstractions)
 1. `Win32Window` - 27 edges
-2. `PrivacyCheckTests` - 13 edges
-3. `FlutterWindow` - 12 edges
-4. `make()` - 11 edges
-5. `run()` - 9 edges
-6. `Development workflow` - 9 edges
-7. `with` - 9 edges
-8. `WindowClassRegistrar` - 8 edges
-9. `configure_manifest()` - 8 edges
-10. `_MyApplication` - 7 edges
+2. `FinalBuildTests` - 14 edges
+3. `make_project()` - 13 edges
+4. `run_checks()` - 13 edges
+5. `PrivacyCheckTests` - 13 edges
+6. `FlutterWindow` - 12 edges
+7. `make()` - 11 edges
+8. `PrHygieneTests` - 10 edges
+9. `with` - 9 edges
+10. `event()` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `wWinMain()` --calls--> `CreateAndAttachConsole()`  [INFERRED]
@@ -82,15 +87,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (45 total, 14 thin omitted)
+## Communities (50 total, 16 thin omitted)
 
 ### Community 0 - "win32_window.cpp"
 Cohesion: 0.16
 Nodes (5): Win32Window::Show(), EnableNonClientDpiScaling, WindowClassRegistrar, class_registered_, instance_
 
 ### Community 1 - "aurora_shell.dart"
-Cohesion: 0.08
-Nodes (28): AppData, AuroraShell, _AuroraShellState, build, createState, data, _database, datasetVersion (+20 more)
+Cohesion: 0.07
+Nodes (29): AppData, AuroraShell, _AuroraShellState, build, createState, data, _database, datasetVersion (+21 more)
 
 ### Community 2 - "my_application.cc"
 Cohesion: 0.09
@@ -105,8 +110,8 @@ Cohesion: 0.05
 Nodes (40): accuracyMetres, aliases, alightingStop, area, boardingNote, boardingStop, canonicalName, changes (+32 more)
 
 ### Community 5 - "with"
-Cohesion: 0.06
-Nodes (36): concurrency, cancel-in-progress, group, PRIVATE_TERMS, runs-on, steps, timeout-minutes, jobs (+28 more)
+Cohesion: 0.05
+Nodes (52): concurrency, cancel-in-progress, group, PRIVATE_TERMS, RESULTS, runs-on, steps, timeout-minutes (+44 more)
 
 ### Community 6 - "utils.cpp"
 Cohesion: 0.12
@@ -117,8 +122,8 @@ Cohesion: 0.05
 Nodes (43): default, description, options, required, type, concurrency, cancel-in-progress, group (+35 more)
 
 ### Community 8 - "main.dart"
-Cohesion: 0.07
-Nodes (36): AuroraApp, _DiscoverPage, _EmptyMessage, _JourneyCard, _JourneyLegRow, onPlan, onQuery, onRetry (+28 more)
+Cohesion: 0.08
+Nodes (35): AuroraApp, _DiscoverPage, _EmptyMessage, _JourneyCard, onPlan, onQuery, onRetry, onTap (+27 more)
 
 ### Community 9 - "transit_database.dart"
 Cohesion: 0.07
@@ -140,25 +145,25 @@ Nodes (15): Architecture, Current flow, Local schema, Platform boundary, Sample 
 Cohesion: 0.05
 Nodes (33): buildSharedPlaceMessage, cleanNote, code, codeLength, current, currentDate, date, day (+25 more)
 
-### Community 14 - "privacy_check.py"
-Cohesion: 0.13
-Nodes (13): ConfigureManifestTest, configure_manifest(), main(), check_backup(), check_dependencies(), check_network(), check_paths(), check_permissions() (+5 more)
+### Community 14 - "FinalBuildTests"
+Cohesion: 0.08
+Nodes (11): ConfigureManifestTest, FinalBuildTests, GateTests, make_project(), configure_manifest(), main(), decide(), main() (+3 more)
 
 ### Community 15 - "plus_code.dart"
-Cohesion: 0.09
-Nodes (21): _alphabet, codeLength, contains, decode, _decodeUnchecked, east, encode, encodeRounded100m (+13 more)
+Cohesion: 0.06
+Nodes (26): _alphabet, codeLength, contains, decode, _decodeUnchecked, east, encode, encodeRounded100m (+18 more)
 
 ### Community 16 - "analysis_options.yaml"
 Cohesion: 0.33
 Nodes (5): analyzer, exclude, include, linter, rules
 
 ### Community 17 - "feature_flags_test.dart"
-Cohesion: 0.14
-Nodes (9): insert, inserts, load, main, _manifest, _ManifestBundle, _MemorySettingsDatabase, query (+1 more)
+Cohesion: 0.17
+Nodes (8): insert, inserts, load, main, _manifest, _ManifestBundle, query, rolloutBucket
 
-### Community 18 - "models_test.dart"
-Cohesion: 0.16
-Nodes (5): main, main, _route, _stop, main
+### Community 18 - "final_build_check.py"
+Cohesion: 0.33
+Nodes (13): check_app_id(), check_backup(), check_docs(), check_flags(), check_keystore_rules(), check_lockfile(), check_pins(), check_release_version() (+5 more)
 
 ### Community 28 - "Development workflow"
 Cohesion: 0.18
@@ -181,8 +186,8 @@ Cohesion: 0.08
 Nodes (21): accuracy, activateStaged, data, DatasetPackage, DatasetUpdater, decode, directory, encode (+13 more)
 
 ### Community 35 - "dataset_update_test.dart"
-Cohesion: 0.15
-Nodes (7): _dataset, execute, main, _RecordingDatabase, statements, _temporaryDirectory, _updater
+Cohesion: 0.20
+Nodes (6): _dataset, execute, main, statements, _temporaryDirectory, _updater
 
 ### Community 37 - "flutter_window.cpp"
 Cohesion: 0.15
@@ -208,25 +213,37 @@ Nodes (3): main, main, today
 Cohesion: 0.06
 Nodes (33): approximateDistanceMetres, approximateWalkMetres, atTheStop, _atTheStopMetres, centralAngle, deltaLat, deltaLon, directionsToPoint (+25 more)
 
+### Community 45 - "privacy_check.py"
+Cohesion: 0.35
+Nodes (10): check_backup(), check_dependencies(), check_network(), check_paths(), check_permissions(), check_private_terms(), is_text(), read_list() (+2 more)
+
+### Community 47 - "B00: Pull request workflow and final-build gate"
+Cohesion: 0.29
+Nodes (6): Acceptance tests, B00: Pull request workflow and final-build gate, Deliverables, Done when, Final-build readiness checks, Why next
+
+### Community 48 - "Pull request workflow"
+Cohesion: 0.33
+Nodes (5): Pull request workflow, Release workflow, Repository settings (owner, once), Rules for pull requests, What runs on every pull request
+
 ## Knowledge Gaps
-- **240 isolated node(s):** `PointDirectionsResult`, `PointJourneyOption`, `NearbyStop`, `_earthRadiusMetres`, `_atTheStopMetres` (+235 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 459 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **240 isolated node(s):** `class_registered_`, `instance_`, `XCTest`, `buildSharedPlaceMessage`, `cleanNote` (+235 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 490 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Win32Window` connect `Win32Window` to `win32_window.cpp`, `flutter_window.cpp`, `FlutterWindow`, `utils.cpp`, `.Create`, `.MessageHandler`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
-- **What connects `PointDirectionsResult`, `PointJourneyOption`, `NearbyStop` to the rest of the system?**
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+- **Are the 9 inferred relationships involving `run_checks()` (e.g. with `check_app_id()` and `check_backup()`) actually correct?**
+  _`run_checks()` has 9 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `class_registered_`, `instance_`, `XCTest` to the rest of the system?**
   _240 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `aurora_shell.dart` be split into smaller, more focused modules?**
-  _Cohesion score 0.07661290322580645 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07386363636363637 - nodes in this community are weakly interconnected._
 - **Why does `Place` connect `main.dart` to `models.dart`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Should `my_application.cc` be split into smaller, more focused modules?**
   _Cohesion score 0.08735632183908046 - nodes in this community are weakly interconnected._
 - **Why does `FlutterWindow` connect `FlutterWindow` to `Win32Window`, `flutter_window.cpp`, `utils.cpp`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
-- **Should `feature_flags.dart` be split into smaller, more focused modules?**
-  _Cohesion score 0.06896551724137931 - nodes in this community are weakly interconnected._
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
