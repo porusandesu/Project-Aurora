@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1796624916.381514,
-    "seen": 1796624936.040335,
-    "ast_hash": "03fb7a01993dc96397f370c7f603e1d1",
+    "mtime": 1798483372.7512474,
+    "seen": 1798483655.6681018,
+    "ast_hash": "58f53ada2f9f748645e5abec481a0aac",
     "semantic_hash": ""
   },
   "analysis_options.yaml": {
@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "pubspec.yaml": {
-    "mtime": 1795629140.7634547,
-    "seen": 1795629509.658198,
-    "ast_hash": "0e078d224a2e6f848d4ef78f3f93a475",
+    "mtime": 1798483413.625136,
+    "seen": 1798483655.668357,
+    "ast_hash": "cf3a5bfa2ff89ea360b09519f5d6b771",
     "semantic_hash": ""
   },
   "test/models_test.dart": {
@@ -474,9 +474,9 @@
     "semantic_hash": ""
   },
   "tools/allowed_dependencies.txt": {
-    "mtime": 1795629140.926454,
-    "seen": 1795629509.6584024,
-    "ast_hash": "2c91d7c62b85de2adbfa1ba05c44b57a",
+    "mtime": 1798483595.3507495,
+    "seen": 1798483655.6686535,
+    "ast_hash": "922ec63b55cada372a48036d41f0223f",
     "semantic_hash": ""
   },
   "tools/approved_permissions.txt": {
@@ -624,15 +624,21 @@
     "semantic_hash": ""
   },
   "docs/PR_WORKFLOW.md": {
-    "mtime": 1796624916.352514,
-    "seen": 1796624936.0411942,
-    "ast_hash": "785a14ca564d4c14105058554d43ce94",
+    "mtime": 1798483708.3309891,
+    "seen": 1798483716.5379057,
+    "ast_hash": "418a4c270b3ff80181ff7c8156da5d84",
     "semantic_hash": ""
   },
   "docs/briefs/B00_pr_workflow.md": {
     "mtime": 1796624916.3545141,
     "seen": 1796624936.0412328,
     "ast_hash": "2674a71e5eadf1d60b22f6d68a5a42ef",
+    "semantic_hash": ""
+  },
+  "integration_test/apk_smoke_test.dart": {
+    "mtime": 1798483339.9351602,
+    "seen": 1798483655.6681628,
+    "ast_hash": "5f1185bef82cc9bf6beefc6669994397",
     "semantic_hash": ""
   }
 }

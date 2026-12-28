@@ -7,7 +7,7 @@ Every change reaches `main` through a pull request that passes one required chec
 | Job | What it checks |
 | --- | --- |
 | `privacy` | Dependencies, network code, permissions, backup setting, local paths and private terms (see `tools/privacy_check.py`) |
-| `verify` | Formatting, analysis, Python tests, Dart tests and an Android debug build |
+| `verify` | Formatting, analysis, Python tests, Dart tests, an Android debug build and an offline emulator smoke test |
 | `ios-simulator` | The iOS simulator build. Advisory: it is not part of `pr-gate` while Android is the only launch target, so a GitHub macOS runner outage does not block merging. Re-run it if it fails to start |
 | `pr-hygiene` | Branch name, title with a brief ID, completed template, task reference and size |
 | `final-build-readiness` | Release-readiness report: signing, application ID, backup, pinned actions, keystore rules, lock file, flags, docs and tests |
