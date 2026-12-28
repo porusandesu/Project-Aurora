@@ -58,7 +58,6 @@ jobs:
           disable-animations: true
           script: |
             adb shell svc wifi disable
-            adb shell svc data disable
             flutter test integration_test/apk_smoke_test.dart -d emulator-5554 --no-pub
       - name: Keep APK for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
